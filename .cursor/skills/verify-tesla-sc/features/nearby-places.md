@@ -10,10 +10,10 @@ Open `/`, select a charger, and open the nearby places action for it. The modal 
 
 ## Driving it with Playwright
 
-Unit tests cover the modal and the Google Places client with mocks:
+Unit tests cover the modal with a mocked Google Places client:
 
 ```bash
-pnpm vitest run src/components/NearbyPlaces.test.tsx src/lib/google-places.test.ts
+pnpm vitest run src/components/NearbyPlaces.test.tsx
 ```
 
 With a real Google Places key in `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, open the modal on a selected charger and confirm places render. Without a key, `/api/places/nearby` returns 500 and the modal shows no places.
