@@ -3,7 +3,19 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { extname } from 'node:path'
 
-const extensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.md', '.json'])
+const extensions = new Set([
+  '.ts',
+  '.tsx',
+  '.js',
+  '.jsx',
+  '.mjs',
+  '.cjs',
+  '.md',
+  '.json',
+  '.yml',
+  '.yaml',
+  '.css',
+])
 const japanese = /[\u3040-\u30ff\u4e00-\u9fff]/
 
 const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
