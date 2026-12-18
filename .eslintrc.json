@@ -34,6 +34,14 @@
             "message": "Import calculateDistance from '@/lib/location' instead of copying the degrees-to-radians helper."
           },
           {
+            "selector": "VariableDeclarator[id.name='calculateDistance']",
+            "message": "Import calculateDistance from '@/lib/location' instead of copying the haversine helper."
+          },
+          {
+            "selector": "VariableDeclarator[id.name=/^toRad(i|ian)?s?$/]",
+            "message": "Import calculateDistance from '@/lib/location' instead of copying the degrees-to-radians helper."
+          },
+          {
             "selector": "Literal[value=6371]",
             "message": "Import calculateDistance from '@/lib/location' instead of inlining the Earth radius."
           }
