@@ -3,12 +3,16 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { MobileBottomSheet } from './MobileBottomSheet'
 import { Charger } from '@/types/charger'
 
-// Mock the location library
-vi.mock('@/lib/location', () => ({
-  formatDistance: vi.fn(
-    (distance: number, unit: string) => `${distance.toFixed(1)} ${unit}`
-  ),
-}))
+// Mock formatDistance, keep the real calculateDistance
+vi.mock('@/lib/location', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/location')>()
+  return {
+    ...actual,
+    formatDistance: vi.fn(
+      (distance: number, unit: string) => `${distance.toFixed(1)} ${unit}`
+    ),
+  }
+})
 
 const mockChargers: Charger[] = [
   {

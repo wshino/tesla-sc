@@ -3,10 +3,14 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import ChargerList from './ChargerList'
 import { Charger } from '@/types/charger'
 
-// Mock formatDistance
-vi.mock('@/lib/location', () => ({
-  formatDistance: (distance: number) => `${distance.toFixed(1)} km`,
-}))
+// Mock formatDistance, keep the real calculateDistance
+vi.mock('@/lib/location', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/location')>()
+  return {
+    ...actual,
+    formatDistance: (distance: number) => `${distance.toFixed(1)} km`,
+  }
+})
 
 describe('ChargerList Component', () => {
   const mockChargers: Charger[] = [
