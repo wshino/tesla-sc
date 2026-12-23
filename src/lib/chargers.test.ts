@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
+import type { Charger } from '@/types/charger'
 import {
   loadAllChargers,
   findNearestChargers,
+  sortChargersByDistance,
   filterChargersByAmenities,
   getChargersByStatus,
   getChargersByCountry,
@@ -207,6 +209,47 @@ describe('Charger Utilities', () => {
     it('should return undefined for non-existent ID', () => {
       const charger = getChargerById('non-existent-id')
       expect(charger).toBeUndefined()
+    })
+  })
+
+  describe('sortChargersByDistance', () => {
+    const base = {
+      address: '',
+      city: '',
+      state: '',
+      country: 'Japan',
+      stalls: 4,
+      amenities: [],
+      status: 'active' as const,
+    }
+    const chargers: Charger[] = [
+      {
+        ...base,
+        id: 'far',
+        name: 'Far',
+        location: { lat: 35.5, lng: 139.5 },
+      },
+      {
+        ...base,
+        id: 'near',
+        name: 'Near',
+        location: { lat: 35.66, lng: 139.73 },
+      },
+    ]
+
+    it('should leave distances null and preserve order without a location', () => {
+      const result = sortChargersByDistance(chargers)
+      expect(result.map((charger) => charger.id)).toEqual(['far', 'near'])
+      expect(result.every((charger) => charger.distance === null)).toBe(true)
+    })
+
+    it('should sort by distance when a location is provided', () => {
+      const result = sortChargersByDistance(chargers, {
+        latitude: 35.66,
+        longitude: 139.73,
+      })
+      expect(result.map((charger) => charger.id)).toEqual(['near', 'far'])
+      expect(result[0].distance).toBeLessThan(result[1].distance!)
     })
   })
 })

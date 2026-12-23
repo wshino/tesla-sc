@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Charger } from '@/types/charger'
-import { calculateDistance, formatDistance } from '@/lib/location'
+import { formatDistance } from '@/lib/location'
+import { sortChargersByDistance } from '@/lib/chargers'
 
 interface MobileBottomSheetProps {
   chargers: Charger[]
@@ -21,24 +22,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
 }) => {
   const [expandedView, setExpandedView] = useState(false)
 
-  // Calculate distances if user location is available
-  const chargersWithDistance = chargers.map((charger) => ({
-    ...charger,
-    distance: userLocation
-      ? calculateDistance(
-          userLocation.latitude,
-          userLocation.longitude,
-          charger.location.lat,
-          charger.location.lng
-        )
-      : null,
-  }))
-
-  // Sort by distance if available
-  const sortedChargers = [...chargersWithDistance].sort((a, b) => {
-    if (a.distance === null || b.distance === null) return 0
-    return a.distance - b.distance
-  })
+  const chargersByDistance = sortChargersByDistance(chargers, userLocation)
 
   const handleDragEnd = (e: React.TouchEvent) => {
     const touch = e.changedTouches[0]
@@ -106,7 +90,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
           className="overflow-y-auto"
           style={{ height: 'calc(100% - 80px)' }}
         >
-          {sortedChargers.map((charger) => (
+          {chargersByDistance.map((charger) => (
             <div
               key={charger.id}
               onClick={() => onChargerSelect(charger)}

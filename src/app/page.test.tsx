@@ -22,10 +22,14 @@ vi.mock('@/hooks/useGeolocation', () => ({
   }),
 }))
 
-vi.mock('@/lib/chargers', () => ({
-  loadAllChargers: vi.fn(() => Promise.resolve([])),
-  findNearestChargers: vi.fn(() => []),
-}))
+vi.mock('@/lib/chargers', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/chargers')>()
+  return {
+    ...actual,
+    loadAllChargers: vi.fn(() => Promise.resolve([])),
+    findNearestChargers: vi.fn(() => []),
+  }
+})
 
 vi.mock('@/components/CurrentLocationButton', () => ({
   default: () => <button>Use Current Location</button>,
