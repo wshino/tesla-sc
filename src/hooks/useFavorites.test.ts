@@ -30,7 +30,7 @@ const mockCharger: Charger = {
     lng: 139.6503,
   },
   stalls: 10,
-  status: 'operational',
+  status: 'active',
   amenities: [],
 }
 
@@ -46,7 +46,7 @@ const mockCharger2: Charger = {
     lng: 135.5023,
   },
   stalls: 8,
-  status: 'operational',
+  status: 'active',
   amenities: [],
 }
 
