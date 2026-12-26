@@ -1,3 +1,11 @@
+export const CHARGER_STATUSES = [
+  'active',
+  'maintenance',
+  'coming_soon',
+] as const
+
+export type ChargerStatus = (typeof CHARGER_STATUSES)[number]
+
 export interface Charger {
   id: string
   name: string
@@ -11,7 +19,7 @@ export interface Charger {
   country: string
   stalls: number
   amenities: string[]
-  status: 'operational' | 'active' | 'maintenance' | 'coming_soon'
+  status: ChargerStatus
 }
 
 export type ChargerAmenity =

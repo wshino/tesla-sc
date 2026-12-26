@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Charger } from '@/types/charger'
 import { formatDistance } from '@/lib/location'
 import { sortChargersByDistance } from '@/lib/chargers'
+import { isChargerAvailable } from '@/lib/charger-status'
 
 interface MobileBottomSheetProps {
   chargers: Charger[]
@@ -133,7 +134,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
                 <div className="ml-3">
                   <span
                     className={`inline-block h-2 w-2 rounded-full ${
-                      charger.status === 'active'
+                      isChargerAvailable(charger.status)
                         ? 'bg-green-500'
                         : 'bg-gray-400'
                     }`}

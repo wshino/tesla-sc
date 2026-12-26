@@ -2,10 +2,9 @@
 
 ## Development Environment
 
-- Always use Docker containers for development
-- Run all commands inside the Docker container
-- TypeScript for all code files
-- Use pnpm instead of npm for package management
+- Use pnpm (the version in `packageManager`) for installs and scripts
+- Run repo verification steps from `.cursor/skills/verify-tesla-sc/SKILL.md`
+- Docker files are for deployment; host `pnpm` is the default in CI and verification
 
 ## Code Style
 
@@ -14,25 +13,16 @@
 - Keep components small and focused
 - Use Tailwind CSS for styling
 - Use descriptive English variable and function names
-- Avoid using 'any' type - always define proper TypeScript types
-- Use 'unknown' instead of 'any' when type is truly unknown
 
 ## Rules and enforcement
 
 | Rule                                     | Enforced by                                                                             |
 | ---------------------------------------- | --------------------------------------------------------------------------------------- |
 | English only in code, comments, and docs | `pnpm check:english` (runs in `pnpm lint` and CI)                                       |
-| No `any`                                 | ESLint `@typescript-eslint/no-explicit-any` (warning)                                   |
+| No `any`                                 | ESLint `@typescript-eslint/no-explicit-any` (error)                                     |
 | Lint, types, tests, build                | `pnpm lint`, `pnpm type-check`, `pnpm test`, `pnpm build` in `.github/workflows/ci.yml` |
 
 Run the checks before marking a task complete.
-
-## Package Management
-
-- Always use pnpm for installing packages
-- Use `pnpm add` for dependencies
-- Use `pnpm add -D` for dev dependencies
-- Lock file: pnpm-lock.yaml
 
 ## File Structure
 
@@ -87,7 +77,7 @@ Run the checks before marking a task complete.
 - Sanitize data before rendering
 - Use HTTPS for all external API calls
 - Implement proper CORS policies
-- Regular security audits with `npm audit` or `pnpm audit`
+- Regular security audits with `pnpm audit`
 
 ## Documentation
 

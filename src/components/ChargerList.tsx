@@ -4,6 +4,7 @@ import { Charger } from '@/types/charger'
 import { formatDistance } from '@/lib/location'
 import { sortChargersByDistance } from '@/lib/chargers'
 import { useFavorites } from '@/hooks/useFavorites'
+import { isChargerAvailable } from '@/lib/charger-status'
 
 /**
  * Props for the ChargerList component
@@ -175,7 +176,7 @@ export default function ChargerList({
                 </button>
                 <span
                   className={`inline-block h-2 w-2 rounded-full ${
-                    charger.status === 'operational'
+                    isChargerAvailable(charger.status)
                       ? 'bg-green-500'
                       : 'bg-gray-400'
                   }`}

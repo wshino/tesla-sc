@@ -3,6 +3,7 @@
 import { useFavorites } from '@/hooks/useFavorites'
 import { useTeslaSuperchargers } from '@/hooks/useTeslaSuperchargers'
 import { Charger } from '@/types/charger'
+import { isChargerAvailable } from '@/lib/charger-status'
 
 interface FavoritesListProps {
   onChargerSelect?: (charger: Charger) => void
@@ -112,7 +113,7 @@ export default function FavoritesList({
                       </span>
                       <span
                         className={`inline-block h-2 w-2 rounded-full ${
-                          charger.status === 'active'
+                          isChargerAvailable(charger.status)
                             ? 'bg-green-500'
                             : 'bg-gray-400'
                         }`}

@@ -56,7 +56,7 @@ describe('ChargerList Component', () => {
       city: 'Oakland',
       state: 'CA',
       country: 'USA',
-      status: 'operational',
+      status: 'maintenance',
       amenities: ['hotels', 'parking'],
     },
   ]
@@ -228,6 +228,40 @@ describe('ChargerList Component', () => {
 
     // Check hover class is present
     expect(charger1).toHaveClass('hover:bg-gray-50')
+  })
+
+  it('should show an active indicator only for active chargers', () => {
+    const chargers: Charger[] = [
+      {
+        ...mockChargers[0],
+        id: 'active',
+        name: 'Active Charger',
+        status: 'active',
+      },
+      {
+        ...mockChargers[1],
+        id: 'maintenance',
+        name: 'Maintenance Charger',
+        status: 'maintenance',
+      },
+    ]
+    render(
+      <ChargerList chargers={chargers} onChargerSelect={mockOnChargerSelect} />
+    )
+
+    const activeRow = screen
+      .getByText('Active Charger')
+      .closest('div[class*="cursor-pointer"]')!
+    const maintenanceRow = screen
+      .getByText('Maintenance Charger')
+      .closest('div[class*="cursor-pointer"]')!
+
+    expect(activeRow.querySelector('.h-2.w-2.rounded-full')).toHaveClass(
+      'bg-green-500'
+    )
+    expect(maintenanceRow.querySelector('.h-2.w-2.rounded-full')).toHaveClass(
+      'bg-gray-400'
+    )
   })
 
   it('should be responsive', () => {
