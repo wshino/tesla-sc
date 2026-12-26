@@ -5,6 +5,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { Charger } from '@/types/charger'
 import { useFavorites } from '@/hooks/useFavorites'
+import { isChargerAvailable } from '@/lib/charger-status'
 
 // Fix Leaflet default marker icons
 if (typeof window !== 'undefined') {
@@ -174,7 +175,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({
               </p>
               <p class="text-sm">
                 <span class="font-medium">Status:</span>
-                <span class="ml-1 ${charger.status === 'operational' ? 'text-green-600' : 'text-gray-600'}">
+                <span class="ml-1 ${isChargerAvailable(charger.status) ? 'text-green-600' : 'text-gray-600'}">
                   ${charger.status}
                 </span>
               </p>
@@ -274,7 +275,7 @@ const LeafletMap: React.FC<LeafletMapProps> = ({
               <p className="text-sm">
                 <span className="font-medium">Status:</span>
                 <span
-                  className={`ml-1 ${selectedCharger.status === 'operational' ? 'text-green-600' : 'text-gray-600'}`}
+                  className={`ml-1 ${isChargerAvailable(selectedCharger.status) ? 'text-green-600' : 'text-gray-600'}`}
                 >
                   {selectedCharger.status}
                 </span>
