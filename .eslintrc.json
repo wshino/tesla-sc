@@ -44,6 +44,14 @@
           {
             "selector": "Literal[value=6371]",
             "message": "Import calculateDistance from '@/lib/location' instead of inlining the Earth radius."
+          },
+          {
+            "selector": "VariableDeclarator[id.name='chargersWithDistance']",
+            "message": "Use sortChargersByDistance from '@/lib/chargers' instead of recomputing charger distances here."
+          },
+          {
+            "selector": "VariableDeclarator[id.name='sortedChargers']",
+            "message": "Use sortChargersByDistance from '@/lib/chargers' instead of sorting chargers by distance here."
           }
         ]
       }

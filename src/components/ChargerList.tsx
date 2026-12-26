@@ -1,7 +1,8 @@
 'use client'
 
 import { Charger } from '@/types/charger'
-import { calculateDistance, formatDistance } from '@/lib/location'
+import { formatDistance } from '@/lib/location'
+import { sortChargersByDistance } from '@/lib/chargers'
 import { useFavorites } from '@/hooks/useFavorites'
 import { isChargerAvailable } from '@/lib/charger-status'
 
@@ -46,24 +47,7 @@ export default function ChargerList({
 }: ChargerListProps) {
   const { addFavorite, removeFavorite, isFavorite } = useFavorites()
 
-  // Calculate distances if user location is available
-  const chargersWithDistance = chargers.map((charger) => ({
-    ...charger,
-    distance: userLocation
-      ? calculateDistance(
-          userLocation.latitude,
-          userLocation.longitude,
-          charger.location.lat,
-          charger.location.lng
-        )
-      : null,
-  }))
-
-  // Sort by distance if available
-  const sortedChargers = [...chargersWithDistance].sort((a, b) => {
-    if (a.distance === null || b.distance === null) return 0
-    return a.distance - b.distance
-  })
+  const chargersByDistance = sortChargersByDistance(chargers, userLocation)
 
   return (
     <div className="h-full overflow-y-auto" data-testid="charger-list">
@@ -80,7 +64,7 @@ export default function ChargerList({
       </div>
 
       <div className="divide-y">
-        {sortedChargers.map((charger) => (
+        {chargersByDistance.map((charger) => (
           <div
             key={charger.id}
             onClick={() => onChargerSelect(charger)}

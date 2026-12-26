@@ -2,6 +2,39 @@ import type { Charger } from '../types/charger'
 import chargersData from '../data/superchargers.json'
 import { calculateDistance } from './location'
 
+export type ChargerWithDistance = Charger & { distance: number | null }
+
+type UserLocation = { latitude: number; longitude: number }
+
+function withDistance(
+  chargers: Charger[],
+  userLocation?: UserLocation
+): ChargerWithDistance[] {
+  return chargers.map((charger) => ({
+    ...charger,
+    distance: userLocation
+      ? calculateDistance(
+          userLocation.latitude,
+          userLocation.longitude,
+          charger.location.lat,
+          charger.location.lng
+        )
+      : null,
+  }))
+}
+
+function compareByDistance(a: ChargerWithDistance, b: ChargerWithDistance) {
+  if (a.distance === null || b.distance === null) return 0
+  return a.distance - b.distance
+}
+
+export function sortChargersByDistance(
+  chargers: Charger[],
+  userLocation?: UserLocation
+): ChargerWithDistance[] {
+  return withDistance(chargers, userLocation).sort(compareByDistance)
+}
+
 /**
  * Load all chargers from the JSON data
  * @returns Array of all chargers
@@ -26,20 +59,15 @@ export function findNearestChargers(
 ): Array<Charger & { distance: number }> {
   const chargersToSearch = chargers || loadAllChargers()
 
-  const chargersWithDistance = chargersToSearch.map((charger) => ({
-    ...charger,
-    distance: calculateDistance(
-      lat,
-      lng,
-      charger.location.lat,
-      charger.location.lng
-    ),
-  }))
+  const withDistances = withDistance(chargersToSearch, {
+    latitude: lat,
+    longitude: lng,
+  }).filter(
+    (charger): charger is Charger & { distance: number } =>
+      charger.distance !== null
+  )
 
-  // Sort by distance and return the nearest ones
-  return chargersWithDistance
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, limit)
+  return withDistances.sort(compareByDistance).slice(0, limit)
 }
 
 /**
