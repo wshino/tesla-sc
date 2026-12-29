@@ -1,7 +1,7 @@
 import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { useFavorites } from './useFavorites'
-import { Charger } from '../types/charger'
+import { makeCharger } from '@/test/fixtures'
 
 // Mock localStorage
 const localStorageMock = {
@@ -18,7 +18,7 @@ Object.defineProperty(window, 'localStorage', {
   writable: true,
 })
 
-const mockCharger: Charger = {
+const mockCharger = makeCharger({
   id: '1',
   name: 'Tesla Supercharger Tokyo',
   address: '123 Main St',
@@ -32,9 +32,9 @@ const mockCharger: Charger = {
   stalls: 10,
   status: 'active',
   amenities: [],
-}
+})
 
-const mockCharger2: Charger = {
+const mockCharger2 = makeCharger({
   id: '2',
   name: 'Tesla Supercharger Osaka',
   address: '456 Second St',
@@ -48,7 +48,7 @@ const mockCharger2: Charger = {
   stalls: 8,
   status: 'active',
   amenities: [],
-}
+})
 
 describe('useFavorites', () => {
   beforeEach(() => {
