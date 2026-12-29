@@ -106,10 +106,6 @@ The app works without any API keys! To enable optional features:
    - Enable "Places API" and "Maps JavaScript API"
    - Add to `.env.local`: `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your-key-here`
 
-2. **Mapbox API** (alternative map provider, not required):
-   - Get a token from [Mapbox](https://www.mapbox.com/)
-   - Add to `.env.local`: `NEXT_PUBLIC_MAPBOX_TOKEN=your-token-here`
-
 ## 🔧 Development
 
 ### Running locally without Docker

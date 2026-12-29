@@ -74,9 +74,7 @@
 
 ### Map Display Implementation
 
-- Install react-map-gl and mapbox-gl
 - Create Map component
-- Add Mapbox token configuration
 - Implement basic map controls
 
 ### Supercharger Data
