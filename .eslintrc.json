@@ -21,7 +21,7 @@
   "overrides": [
     {
       "files": ["src/**/*.{ts,tsx,js,jsx}"],
-      "excludedFiles": ["src/lib/location.ts"],
+      "excludedFiles": ["src/lib/location.ts", "src/lib/env-validation.js"],
       "rules": {
         "no-restricted-syntax": [
           "error",
@@ -44,6 +44,10 @@
           {
             "selector": "Literal[value=6371]",
             "message": "Import calculateDistance from '@/lib/location' instead of inlining the Earth radius."
+          },
+          {
+            "selector": "MemberExpression[object.name='console'][property.name=/^(log|debug|info|trace)$/]",
+            "message": "Remove debug logging; use console.warn or console.error only for real failures."
           },
           {
             "selector": "VariableDeclarator[id.name='chargersWithDistance']",
