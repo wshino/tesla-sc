@@ -82,6 +82,10 @@
             "message": "Import calculateDistance from '@/lib/location' instead of inlining the Earth radius."
           },
           {
+            "selector": "MemberExpression[object.name='console'][property.name=/^(log|debug|info|trace)$/]",
+            "message": "Remove debug logging; use console.warn or console.error only for real failures."
+          },
+          {
             "selector": "VariableDeclarator[id.name='chargersWithDistance']",
             "message": "Use sortChargersByDistance from '@/lib/chargers' instead of recomputing charger distances here."
           },
