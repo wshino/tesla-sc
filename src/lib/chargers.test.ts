@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import type { Charger } from '@/types/charger'
+import { makeCharger } from '@/test/fixtures'
 import {
   loadAllChargers,
   findNearestChargers,
@@ -71,7 +71,7 @@ describe('Charger Utilities', () => {
 
     it('should use provided chargers array if given', () => {
       const customChargers = [
-        {
+        makeCharger({
           id: 'test-1',
           name: 'Test Charger 1',
           location: { lat: 34.0522, lng: -118.2437 },
@@ -81,9 +81,9 @@ describe('Charger Utilities', () => {
           country: 'USA',
           stalls: 10,
           amenities: [],
-          status: 'active' as const,
-        },
-        {
+          status: 'active',
+        }),
+        makeCharger({
           id: 'test-2',
           name: 'Test Charger 2',
           location: { lat: 35.0522, lng: -118.2437 },
@@ -93,8 +93,8 @@ describe('Charger Utilities', () => {
           country: 'USA',
           stalls: 5,
           amenities: [],
-          status: 'active' as const,
-        },
+          status: 'active',
+        }),
       ]
 
       const result = findNearestChargers(34.0522, -118.2437, 5, customChargers)
@@ -213,28 +213,17 @@ describe('Charger Utilities', () => {
   })
 
   describe('sortChargersByDistance', () => {
-    const base = {
-      address: '',
-      city: '',
-      state: '',
-      country: 'Japan',
-      stalls: 4,
-      amenities: [],
-      status: 'active' as const,
-    }
-    const chargers: Charger[] = [
-      {
-        ...base,
+    const chargers = [
+      makeCharger({
         id: 'far',
         name: 'Far',
         location: { lat: 35.5, lng: 139.5 },
-      },
-      {
-        ...base,
+      }),
+      makeCharger({
         id: 'near',
         name: 'Near',
         location: { lat: 35.66, lng: 139.73 },
-      },
+      }),
     ]
 
     it('should leave distances null and preserve order without a location', () => {

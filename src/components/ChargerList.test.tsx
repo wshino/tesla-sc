@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import ChargerList from './ChargerList'
-import { Charger } from '@/types/charger'
+import { makeCharger } from '@/test/fixtures'
 
 // Mock formatDistance, keep the real calculateDistance
 vi.mock('@/lib/location', async (importOriginal) => {
@@ -13,8 +13,8 @@ vi.mock('@/lib/location', async (importOriginal) => {
 })
 
 describe('ChargerList Component', () => {
-  const mockChargers: Charger[] = [
-    {
+  const mockChargers = [
+    makeCharger({
       id: '1',
       name: 'Test Supercharger 1',
       address: '123 Test St, San Francisco, CA',
@@ -28,8 +28,8 @@ describe('ChargerList Component', () => {
       country: 'USA',
       status: 'active',
       amenities: ['restrooms', 'wifi'],
-    },
-    {
+    }),
+    makeCharger({
       id: '2',
       name: 'Test Supercharger 2',
       address: '456 Test Ave, San Francisco, CA',
@@ -43,8 +43,8 @@ describe('ChargerList Component', () => {
       country: 'USA',
       status: 'active',
       amenities: ['restaurants', 'shopping'],
-    },
-    {
+    }),
+    makeCharger({
       id: '3',
       name: 'Test Supercharger 3',
       address: '789 Test Blvd, Oakland, CA',
@@ -58,7 +58,7 @@ describe('ChargerList Component', () => {
       country: 'USA',
       status: 'maintenance',
       amenities: ['hotels', 'parking'],
-    },
+    }),
   ]
 
   const mockUserLocation = {
@@ -231,19 +231,19 @@ describe('ChargerList Component', () => {
   })
 
   it('should show an active indicator only for active chargers', () => {
-    const chargers: Charger[] = [
-      {
+    const chargers = [
+      makeCharger({
         ...mockChargers[0],
         id: 'active',
         name: 'Active Charger',
         status: 'active',
-      },
-      {
+      }),
+      makeCharger({
         ...mockChargers[1],
         id: 'maintenance',
         name: 'Maintenance Charger',
         status: 'maintenance',
-      },
+      }),
     ]
     render(
       <ChargerList chargers={chargers} onChargerSelect={mockOnChargerSelect} />

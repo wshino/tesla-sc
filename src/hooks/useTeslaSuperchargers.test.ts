@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { renderHook, waitFor, act } from '@testing-library/react'
 import { useTeslaSuperchargers } from './useTeslaSuperchargers'
-import { Charger } from '@/types/charger'
+import { makeCharger } from '@/test/fixtures'
 
 // Mock the tesla-api module
 vi.mock('@/lib/tesla-api', () => ({
@@ -13,8 +13,8 @@ import { fetchTeslaSuperchargers } from '@/lib/tesla-api'
 const mockFetchTeslaSuperchargers = vi.mocked(fetchTeslaSuperchargers)
 
 describe('useTeslaSuperchargers Hook', () => {
-  const mockChargers: Charger[] = [
-    {
+  const mockChargers = [
+    makeCharger({
       id: 'sc-tokyo-roppongi',
       name: 'Tokyo - Roppongi',
       location: { lat: 35.6627, lng: 139.7318 },
@@ -25,8 +25,8 @@ describe('useTeslaSuperchargers Hook', () => {
       stalls: 6,
       amenities: ['restaurants', 'shopping'],
       status: 'active',
-    },
-    {
+    }),
+    makeCharger({
       id: 'sc-tokyo-daikanyama',
       name: 'Tokyo - Daikanyama',
       location: { lat: 35.6485, lng: 139.7031 },
@@ -37,7 +37,7 @@ describe('useTeslaSuperchargers Hook', () => {
       stalls: 4,
       amenities: ['restaurants', 'shopping', 'coffee'],
       status: 'active',
-    },
+    }),
   ]
 
   beforeEach(() => {

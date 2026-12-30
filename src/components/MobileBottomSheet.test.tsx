@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MobileBottomSheet } from './MobileBottomSheet'
-import { Charger } from '@/types/charger'
+import { makeCharger } from '@/test/fixtures'
 
 // Mock formatDistance, keep the real calculateDistance
 vi.mock('@/lib/location', async (importOriginal) => {
@@ -14,8 +14,8 @@ vi.mock('@/lib/location', async (importOriginal) => {
   }
 })
 
-const mockChargers: Charger[] = [
-  {
+const mockChargers = [
+  makeCharger({
     id: 'sc-tokyo-roppongi',
     name: 'Tokyo - Roppongi',
     location: { lat: 35.6627, lng: 139.7318 },
@@ -26,8 +26,8 @@ const mockChargers: Charger[] = [
     stalls: 6,
     amenities: ['restaurants', 'shopping'],
     status: 'active',
-  },
-  {
+  }),
+  makeCharger({
     id: 'sc-tokyo-daikanyama',
     name: 'Tokyo - Daikanyama',
     location: { lat: 35.6485, lng: 139.7031 },
@@ -38,7 +38,7 @@ const mockChargers: Charger[] = [
     stalls: 4,
     amenities: ['restaurants', 'shopping', 'coffee'],
     status: 'active',
-  },
+  }),
 ]
 
 describe('MobileBottomSheet', () => {
@@ -240,7 +240,7 @@ describe('MobileBottomSheet', () => {
   it('handles charger with maintenance status', () => {
     const chargersWithMaintenance = [
       ...mockChargers,
-      {
+      makeCharger({
         id: 'sc-tokyo-maintenance',
         name: 'Tokyo - Maintenance',
         location: { lat: 35.6762, lng: 139.6503 },
@@ -250,8 +250,8 @@ describe('MobileBottomSheet', () => {
         country: 'Japan',
         stalls: 8,
         amenities: [],
-        status: 'maintenance' as const,
-      },
+        status: 'maintenance',
+      }),
     ]
 
     render(
