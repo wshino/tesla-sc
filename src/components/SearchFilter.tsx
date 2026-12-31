@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { CHARGER_STATUSES, type ChargerStatus } from '@/types/charger'
 
 /**
  * Props for the SearchFilter component
@@ -20,8 +21,8 @@ interface SearchFilterProps {
  * Filter options structure
  */
 export interface FilterOptions {
-  /** Selected operational statuses */
-  status: string[]
+  /** Selected charger statuses */
+  status: ChargerStatus[]
   /** Selected amenities */
   amenities: string[]
   /** Selected country */
@@ -37,7 +38,7 @@ export interface FilterOptions {
  *
  * Provides search and filtering capabilities for Tesla Superchargers:
  * - Text search by name, city, or address
- * - Filter by operational status
+ * - Filter by charger status
  * - Filter by country
  * - Filter by available amenities
  * - Filter by minimum number of stalls
@@ -88,7 +89,7 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
     onFilterChange(filters)
   }, [filters, onFilterChange])
 
-  const handleStatusToggle = (status: string) => {
+  const handleStatusToggle = (status: ChargerStatus) => {
     setFilters((prev) => ({
       ...prev,
       status: prev.status.includes(status)
@@ -220,7 +221,7 @@ const SearchFilter: React.FC<SearchFilterProps> = ({
           <div>
             <h3 className="mb-2 text-sm font-medium text-gray-700">Status</h3>
             <div className="flex flex-wrap gap-2">
-              {['active', 'maintenance', 'coming_soon'].map((status) => (
+              {CHARGER_STATUSES.map((status) => (
                 <button
                   key={status}
                   onClick={() => handleStatusToggle(status)}

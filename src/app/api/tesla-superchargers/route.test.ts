@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { GET } from './route'
+import { CHARGER_STATUSES } from '@/types/charger'
 
 // Mock console.error to suppress error logs in tests
 vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -123,9 +124,8 @@ describe('/api/tesla-superchargers API Route', () => {
     const response = await GET()
     const data = await response.json()
 
-    const validStatuses = ['active', 'maintenance', 'coming_soon', 'inactive']
     data.chargers.forEach((charger: { status: string }) => {
-      expect(validStatuses).toContain(charger.status)
+      expect(CHARGER_STATUSES).toContain(charger.status)
     })
   })
 

@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
+import { makeCharger } from '@/test/fixtures'
 import {
   loadAllChargers,
   findNearestChargers,
+  sortChargersByDistance,
   filterChargersByAmenities,
   getChargersByStatus,
   getChargersByCountry,
@@ -69,7 +71,7 @@ describe('Charger Utilities', () => {
 
     it('should use provided chargers array if given', () => {
       const customChargers = [
-        {
+        makeCharger({
           id: 'test-1',
           name: 'Test Charger 1',
           location: { lat: 34.0522, lng: -118.2437 },
@@ -79,9 +81,9 @@ describe('Charger Utilities', () => {
           country: 'USA',
           stalls: 10,
           amenities: [],
-          status: 'active' as const,
-        },
-        {
+          status: 'active',
+        }),
+        makeCharger({
           id: 'test-2',
           name: 'Test Charger 2',
           location: { lat: 35.0522, lng: -118.2437 },
@@ -91,8 +93,8 @@ describe('Charger Utilities', () => {
           country: 'USA',
           stalls: 5,
           amenities: [],
-          status: 'active' as const,
-        },
+          status: 'active',
+        }),
       ]
 
       const result = findNearestChargers(34.0522, -118.2437, 5, customChargers)
@@ -207,6 +209,36 @@ describe('Charger Utilities', () => {
     it('should return undefined for non-existent ID', () => {
       const charger = getChargerById('non-existent-id')
       expect(charger).toBeUndefined()
+    })
+  })
+
+  describe('sortChargersByDistance', () => {
+    const chargers = [
+      makeCharger({
+        id: 'far',
+        name: 'Far',
+        location: { lat: 35.5, lng: 139.5 },
+      }),
+      makeCharger({
+        id: 'near',
+        name: 'Near',
+        location: { lat: 35.66, lng: 139.73 },
+      }),
+    ]
+
+    it('should leave distances null and preserve order without a location', () => {
+      const result = sortChargersByDistance(chargers)
+      expect(result.map((charger) => charger.id)).toEqual(['far', 'near'])
+      expect(result.every((charger) => charger.distance === null)).toBe(true)
+    })
+
+    it('should sort by distance when a location is provided', () => {
+      const result = sortChargersByDistance(chargers, {
+        latitude: 35.66,
+        longitude: 139.73,
+      })
+      expect(result.map((charger) => charger.id)).toEqual(['near', 'far'])
+      expect(result[0].distance).toBeLessThan(result[1].distance!)
     })
   })
 })

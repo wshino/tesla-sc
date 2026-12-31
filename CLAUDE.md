@@ -2,11 +2,9 @@
 
 ## Development Environment
 
-- Always use Docker containers for development
-- Run all commands inside the Docker container
-- TypeScript for all code files
-- Use pnpm instead of npm for package management
-- All source code, comments, and documentation should be written in English
+- Use pnpm (the version in `packageManager`) for installs and scripts
+- Run repo verification steps from `.cursor/skills/verify-tesla-sc/SKILL.md`
+- Docker files are for deployment; host `pnpm` is the default in CI and verification
 
 ## Code Style
 
@@ -14,53 +12,17 @@
 - Prefer server components where possible in Next.js 14
 - Keep components small and focused
 - Use Tailwind CSS for styling
-- Write all code comments in English
 - Use descriptive English variable and function names
-- Avoid using 'any' type - always define proper TypeScript types
-- Use 'unknown' instead of 'any' when type is truly unknown
 
-## Testing Commands
+## Rules and enforcement
 
-Before marking any task as complete AND before EVERY commit, run:
+| Rule                                     | Enforced by                                                                             |
+| ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| English only in code, comments, and docs | `pnpm check:english` (runs in `pnpm lint` and CI)                                       |
+| No `any`                                 | ESLint `@typescript-eslint/no-explicit-any` (error)                                     |
+| Lint, types, tests, build                | `pnpm lint`, `pnpm type-check`, `pnpm test`, `pnpm build` in `.github/workflows/ci.yml` |
 
-```bash
-# Run linter (MUST pass before commit)
-docker-compose exec app pnpm lint
-
-# Run formatter (MUST run before commit)
-docker-compose exec app pnpm format
-
-# Run type check
-docker-compose exec app pnpm type-check
-
-# Run tests
-docker-compose exec app pnpm test
-
-# Build the application
-docker-compose exec app pnpm build
-
-# Check for Japanese text in files (MUST pass before commit)
-# Ensure no Japanese characters (hiragana, katakana, kanji) in code or documentation
-docker-compose exec app grep -r -P '[\p{Hiragana}\p{Katakana}\p{Han}]' --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" --include="*.md" --include="*.json" . || echo "No Japanese text found ✓"
-
-# Verify GitHub Actions workflow locally with act (MUST pass before commit)
-# Test the complete CI pipeline to ensure it passes in GitHub Actions
-act -j test --container-architecture linux/amd64
-```
-
-**IMPORTANT**:
-
-- Never commit if linter fails. Always fix linting errors first.
-- Never commit if Japanese text is found. All code, comments, and documentation must be in English.
-- Never commit if GitHub Actions workflow fails locally when tested with act.
-- Use act tool to verify GitHub Actions will pass before committing.
-
-## Package Management
-
-- Always use pnpm for installing packages
-- Use `pnpm add` for dependencies
-- Use `pnpm add -D` for dev dependencies
-- Lock file: pnpm-lock.yaml
+Run the checks before marking a task complete.
 
 ## File Structure
 
@@ -115,14 +77,13 @@ act -j test --container-architecture linux/amd64
 - Sanitize data before rendering
 - Use HTTPS for all external API calls
 - Implement proper CORS policies
-- Regular security audits with `npm audit` or `pnpm audit`
+- Regular security audits with `pnpm audit`
 
 ## Documentation
 
 - Keep README.md simple and focused on setup
 - Document complex logic with inline comments only when necessary
-- Update this CLAUDE.md file with new guidelines as needed
-- All documentation should be written in English
+- Add a guideline here only when no check can enforce it
 
 ## Git Workflow
 

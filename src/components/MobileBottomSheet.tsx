@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Charger } from '@/types/charger'
 import { formatDistance } from '@/lib/location'
+import { sortChargersByDistance } from '@/lib/chargers'
+import { isChargerAvailable } from '@/lib/charger-status'
 
 interface MobileBottomSheetProps {
   chargers: Charger[]
@@ -21,24 +23,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
 }) => {
   const [expandedView, setExpandedView] = useState(false)
 
-  // Calculate distances if user location is available
-  const chargersWithDistance = chargers.map((charger) => ({
-    ...charger,
-    distance: userLocation
-      ? calculateDistance(
-          userLocation.latitude,
-          userLocation.longitude,
-          charger.location.lat,
-          charger.location.lng
-        )
-      : null,
-  }))
-
-  // Sort by distance if available
-  const sortedChargers = [...chargersWithDistance].sort((a, b) => {
-    if (a.distance === null || b.distance === null) return 0
-    return a.distance - b.distance
-  })
+  const chargersByDistance = sortChargersByDistance(chargers, userLocation)
 
   const handleDragEnd = (e: React.TouchEvent) => {
     const touch = e.changedTouches[0]
@@ -106,7 +91,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
           className="overflow-y-auto"
           style={{ height: 'calc(100% - 80px)' }}
         >
-          {sortedChargers.map((charger) => (
+          {chargersByDistance.map((charger) => (
             <div
               key={charger.id}
               onClick={() => onChargerSelect(charger)}
@@ -149,7 +134,7 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
                 <div className="ml-3">
                   <span
                     className={`inline-block h-2 w-2 rounded-full ${
-                      charger.status === 'active'
+                      isChargerAvailable(charger.status)
                         ? 'bg-green-500'
                         : 'bg-gray-400'
                     }`}
@@ -162,24 +147,4 @@ export const MobileBottomSheet: React.FC<MobileBottomSheetProps> = ({
       </div>
     </div>
   )
-}
-
-// Simple distance calculation function
-function calculateDistance(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number
-): number {
-  const R = 6371 // Earth's radius in kilometers
-  const dLat = ((lat2 - lat1) * Math.PI) / 180
-  const dLon = ((lon2 - lon1) * Math.PI) / 180
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2)
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-  return R * c
 }

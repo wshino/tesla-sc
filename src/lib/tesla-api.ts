@@ -67,7 +67,7 @@ export function transformTeslaData(teslaData: TeslaSuperchargerData): Charger {
     country: teslaData.country,
     stalls: teslaData.stalls,
     amenities: teslaData.amenities,
-    status: teslaData.status as 'active' | 'maintenance' | 'coming_soon',
+    status: teslaData.status as Charger['status'],
   }
 }
 
@@ -93,7 +93,7 @@ export async function getSuperchargerStatus(
     return {
       available: Math.floor(Math.random() * 10),
       total: 10,
-      status: 'operational',
+      status: 'active',
     }
   }
 }

@@ -201,9 +201,6 @@ export default function Home() {
           <h1 className="mb-4 text-2xl font-bold">Tesla Supercharger Finder</h1>
           <div className="flex gap-2">
             <CurrentLocationButton
-              onLocationReceived={(latitude, longitude) => {
-                console.log('Location received:', { latitude, longitude })
-              }}
               onError={(error) => {
                 console.error('Location error:', error)
               }}

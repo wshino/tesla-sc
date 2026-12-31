@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { NearbyPlaces } from './NearbyPlaces'
-import { Charger } from '@/types/charger'
+import { makeCharger } from '@/test/fixtures'
 import * as googlePlacesLib from '@/lib/google-places'
 
 // Mock the google-places library
@@ -52,7 +52,7 @@ vi.mock('@/lib/location', () => ({
 }))
 
 describe('NearbyPlaces Component', () => {
-  const mockCharger: Charger = {
+  const mockCharger = makeCharger({
     id: '1',
     name: 'Test Supercharger',
     address: '123 Test St, San Francisco, CA',
@@ -66,7 +66,7 @@ describe('NearbyPlaces Component', () => {
     country: 'USA',
     status: 'active',
     amenities: ['restrooms', 'wifi'],
-  }
+  })
 
   const mockPlaces: googlePlacesLib.Place[] = [
     {

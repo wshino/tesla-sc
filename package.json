@@ -6,7 +6,7 @@
     "dev": "next dev -H 0.0.0.0",
     "build": "next build",
     "start": "next start -H 0.0.0.0",
-    "lint": "next lint",
+    "lint": "next lint && pnpm run check:english",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
@@ -16,7 +16,8 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:ci": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium CI=true playwright test",
-    "test:e2e:ci:basic": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium CI=true playwright test e2e/ci-basic.spec.ts e2e/charger-list.spec.ts e2e/home.spec.ts e2e/map.spec.ts"
+    "test:e2e:ci:basic": "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium CI=true playwright test e2e/ci-basic.spec.ts e2e/charger-list.spec.ts e2e/home.spec.ts e2e/map.spec.ts",
+    "check:english": "node scripts/check-english.mjs"
   },
   "dependencies": {
     "@types/leaflet": "^1.9.18",

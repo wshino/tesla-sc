@@ -1,5 +1,39 @@
 import type { Charger } from '../types/charger'
 import chargersData from '../data/superchargers.json'
+import { calculateDistance } from './location'
+
+export type ChargerWithDistance = Charger & { distance: number | null }
+
+type UserLocation = { latitude: number; longitude: number }
+
+function withDistance(
+  chargers: Charger[],
+  userLocation?: UserLocation
+): ChargerWithDistance[] {
+  return chargers.map((charger) => ({
+    ...charger,
+    distance: userLocation
+      ? calculateDistance(
+          userLocation.latitude,
+          userLocation.longitude,
+          charger.location.lat,
+          charger.location.lng
+        )
+      : null,
+  }))
+}
+
+function compareByDistance(a: ChargerWithDistance, b: ChargerWithDistance) {
+  if (a.distance === null || b.distance === null) return 0
+  return a.distance - b.distance
+}
+
+export function sortChargersByDistance(
+  chargers: Charger[],
+  userLocation?: UserLocation
+): ChargerWithDistance[] {
+  return withDistance(chargers, userLocation).sort(compareByDistance)
+}
 
 /**
  * Load all chargers from the JSON data
@@ -7,46 +41,6 @@ import chargersData from '../data/superchargers.json'
  */
 export function loadAllChargers(): Charger[] {
   return chargersData as Charger[]
-}
-
-/**
- * Calculate distance between two coordinates using Haversine formula
- * @param lat1 Latitude of first point
- * @param lng1 Longitude of first point
- * @param lat2 Latitude of second point
- * @param lng2 Longitude of second point
- * @returns Distance in kilometers
- */
-function calculateDistance(
-  lat1: number,
-  lng1: number,
-  lat2: number,
-  lng2: number
-): number {
-  const R = 6371 // Earth's radius in kilometers
-  const dLat = toRadians(lat2 - lat1)
-  const dLng = toRadians(lng2 - lng1)
-
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRadians(lat1)) *
-      Math.cos(toRadians(lat2)) *
-      Math.sin(dLng / 2) *
-      Math.sin(dLng / 2)
-
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
-  const distance = R * c
-
-  return distance
-}
-
-/**
- * Convert degrees to radians
- * @param degrees Degrees to convert
- * @returns Radians
- */
-function toRadians(degrees: number): number {
-  return degrees * (Math.PI / 180)
 }
 
 /**
@@ -65,20 +59,15 @@ export function findNearestChargers(
 ): Array<Charger & { distance: number }> {
   const chargersToSearch = chargers || loadAllChargers()
 
-  const chargersWithDistance = chargersToSearch.map((charger) => ({
-    ...charger,
-    distance: calculateDistance(
-      lat,
-      lng,
-      charger.location.lat,
-      charger.location.lng
-    ),
-  }))
+  const withDistances = withDistance(chargersToSearch, {
+    latitude: lat,
+    longitude: lng,
+  }).filter(
+    (charger): charger is Charger & { distance: number } =>
+      charger.distance !== null
+  )
 
-  // Sort by distance and return the nearest ones
-  return chargersWithDistance
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, limit)
+  return withDistances.sort(compareByDistance).slice(0, limit)
 }
 
 /**

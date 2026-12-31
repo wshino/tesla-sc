@@ -1,16 +1,20 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import ChargerList from './ChargerList'
-import { Charger } from '@/types/charger'
+import { makeCharger } from '@/test/fixtures'
 
-// Mock formatDistance
-vi.mock('@/lib/location', () => ({
-  formatDistance: (distance: number) => `${distance.toFixed(1)} km`,
-}))
+// Mock formatDistance, keep the real calculateDistance
+vi.mock('@/lib/location', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/location')>()
+  return {
+    ...actual,
+    formatDistance: (distance: number) => `${distance.toFixed(1)} km`,
+  }
+})
 
 describe('ChargerList Component', () => {
-  const mockChargers: Charger[] = [
-    {
+  const mockChargers = [
+    makeCharger({
       id: '1',
       name: 'Test Supercharger 1',
       address: '123 Test St, San Francisco, CA',
@@ -24,8 +28,8 @@ describe('ChargerList Component', () => {
       country: 'USA',
       status: 'active',
       amenities: ['restrooms', 'wifi'],
-    },
-    {
+    }),
+    makeCharger({
       id: '2',
       name: 'Test Supercharger 2',
       address: '456 Test Ave, San Francisco, CA',
@@ -39,8 +43,8 @@ describe('ChargerList Component', () => {
       country: 'USA',
       status: 'active',
       amenities: ['restaurants', 'shopping'],
-    },
-    {
+    }),
+    makeCharger({
       id: '3',
       name: 'Test Supercharger 3',
       address: '789 Test Blvd, Oakland, CA',
@@ -52,9 +56,9 @@ describe('ChargerList Component', () => {
       city: 'Oakland',
       state: 'CA',
       country: 'USA',
-      status: 'operational',
+      status: 'maintenance',
       amenities: ['hotels', 'parking'],
-    },
+    }),
   ]
 
   const mockUserLocation = {
@@ -224,6 +228,40 @@ describe('ChargerList Component', () => {
 
     // Check hover class is present
     expect(charger1).toHaveClass('hover:bg-gray-50')
+  })
+
+  it('should show an active indicator only for active chargers', () => {
+    const chargers = [
+      makeCharger({
+        ...mockChargers[0],
+        id: 'active',
+        name: 'Active Charger',
+        status: 'active',
+      }),
+      makeCharger({
+        ...mockChargers[1],
+        id: 'maintenance',
+        name: 'Maintenance Charger',
+        status: 'maintenance',
+      }),
+    ]
+    render(
+      <ChargerList chargers={chargers} onChargerSelect={mockOnChargerSelect} />
+    )
+
+    const activeRow = screen
+      .getByText('Active Charger')
+      .closest('div[class*="cursor-pointer"]')!
+    const maintenanceRow = screen
+      .getByText('Maintenance Charger')
+      .closest('div[class*="cursor-pointer"]')!
+
+    expect(activeRow.querySelector('.h-2.w-2.rounded-full')).toHaveClass(
+      'bg-green-500'
+    )
+    expect(maintenanceRow.querySelector('.h-2.w-2.rounded-full')).toHaveClass(
+      'bg-gray-400'
+    )
   })
 
   it('should be responsive', () => {
